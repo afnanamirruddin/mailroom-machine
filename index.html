@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailroom Machine: a Little Man Computer simulator</title>
+<meta name="description" content="A Little Man Computer simulator drawn as a 1950s post-office sorting room.">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/ui.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <h1>Mailroom Machine</h1>
+  <p>A Little Man Computer drawn as a sorting room. The clerk takes a slip from a pigeonhole, reads it, and does what it says, one phase at a time.</p>
+</header>
+
+<main class="room">
+  <section class="desk" aria-label="Controls">
+    <div class="field">
+      <label for="program">Program</label>
+      <select id="program"></select>
+    </div>
+    <div class="field">
+      <label for="inputs">Inputs <span>0 to 999, spaces between</span></label>
+      <input id="inputs" type="text" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="buttons">
+      <button id="step" type="button">Step</button>
+      <button id="run" type="button" class="primary">Run</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div class="field speed">
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" min="1" max="10" value="4" aria-valuetext="4 of 10">
+    </div>
+    <p id="description" class="description"></p>
+  </section>
+
+  <section class="counter" aria-label="Machine state">
+    <ol class="phases" aria-label="Phase">
+      <li data-phase="fetch">Fetch</li>
+      <li data-phase="decode">Decode</li>
+      <li data-phase="execute">Execute</li>
+    </ol>
+
+    <div class="plate">
+      <span class="plate-label" id="acc-label">Accumulator</span>
+      <span id="acc" class="wheels" aria-labelledby="acc-label">000</span>
+      <span class="lamp-wrap">
+        <span id="lamp" class="lamp" aria-hidden="true"></span>
+        <span id="lamp-text">Negative lamp off</span>
+      </span>
+    </div>
+
+    <dl class="readouts">
+      <div><dt>Next box (PC)</dt><dd id="pc">00</dd></div>
+      <div><dt>Slip in hand (IR)</dt><dd id="ir">---</dd></div>
+      <div><dt>Postage used</dt><dd id="cycles">0</dd></div>
+    </dl>
+
+    <p id="note" class="note" role="status" aria-live="polite"></p>
+
+    <div class="trays">
+      <div class="tray">
+        <h2 id="in-label">IN tray</h2>
+        <ul id="in-tray" class="slips" aria-labelledby="in-label"></ul>
+      </div>
+      <div class="tray">
+        <h2 id="out-label">OUT tray</h2>
+        <ul id="out-tray" class="slips" aria-labelledby="out-label" aria-live="polite" aria-relevant="additions"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabinet-wrap" aria-labelledby="cabinet-label">
+    <h2 id="cabinet-label">Pigeonholes</h2>
+    <div class="cabinet">
+      <div id="grid" class="grid" role="group" aria-label="Mailboxes 00 to 99. Arrow keys move between them, Enter edits one."></div>
+      <span id="clerk" class="clerk" aria-hidden="true"></span>
+    </div>
+    <form id="editor" class="editor">
+      <label for="edit-value">Mailbox <span id="edit-addr">00</span></label>
+      <input id="edit-value" type="text" inputmode="numeric" maxlength="3" autocomplete="off" pattern="[0-9]{1,3}">
+      <button type="submit">File it</button>
+      <span id="edit-msg" class="edit-msg" role="status"></span>
+    </form>
+  </section>
+
+  <section class="listing-wrap" aria-labelledby="listing-label">
+    <h2 id="listing-label">Listing</h2>
+    <div class="listing-scroll" role="region" tabindex="0" aria-labelledby="listing-label">
+      <table class="listing">
+        <thead><tr><th scope="col">Box</th><th scope="col">Code</th><th scope="col">Label</th><th scope="col">Op</th><th scope="col">Note</th></tr></thead>
+        <tbody id="listing"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
