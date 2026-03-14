@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailroom Machine tests</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #22201c; background: #f4f1ea; margin: 0 auto; padding: 24px 16px; max-width: 760px; }
+  h1 { font-size: 24px; font-weight: 500; margin: 0 0 8px; }
+  #summary { font-weight: 500; margin: 0 0 16px; }
+  ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  .pass::marker { color: #2f6b3a; }
+  .fail { color: #a8322a; }
+  code { font: 14px ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>Mailroom Machine tests</h1>
+<p id="summary" role="status">Running…</p>
+<ol id="list"></ol>
+<script type="module">
+  import { cases } from './tests/cases.js';
+  const list = document.getElementById('list');
+  let passed = 0;
+  for (const c of cases) {
+    const li = document.createElement('li');
+    try {
+      c.fn();
+      passed++;
+      li.className = 'pass';
+      li.textContent = `pass: ${c.name}`;
+    } catch (e) {
+      li.className = 'fail';
+      li.textContent = `FAIL: ${c.name}: ${e.message}`;
+    }
+    list.append(li);
+  }
+  document.getElementById('summary').textContent = `${passed} of ${cases.length} passed`;
+  document.title = `${passed}/${cases.length} passed`;
+</script>
+</body>
+</html>
