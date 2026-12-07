@@ -1,6 +1,6 @@
 # Mailroom Machine
 
-[![tests](https://github.com/afnanamirruddin/mailroom-machine/actions/workflows/tests.yml/badge.svg)](https://github.com/afnanamirruddin/mailroom-machine/actions/workflows/tests.yml)
+[![tests](https://github.com/byafnan/mailroom-machine/actions/workflows/tests.yml/badge.svg)](https://github.com/byafnan/mailroom-machine/actions/workflows/tests.yml)
 
 A Little Man Computer simulator drawn as a 1950s post-office sorting room. The 100 mailboxes are pigeonholes in an oak cabinet, the accumulator is a brass counter with a red negative lamp, and a clerk marker walks from pigeonhole to pigeonhole as the program runs. You can step through every fetch, decode and execute phase and watch what changes.
 
