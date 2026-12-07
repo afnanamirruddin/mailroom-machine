@@ -4,6 +4,8 @@
 
 A Little Man Computer simulator drawn as a 1950s post-office sorting room. The 100 mailboxes are pigeonholes in an oak cabinet, the accumulator is a brass counter with a red negative lamp, and a clerk marker walks from pigeonhole to pigeonhole as the program runs. You can step through every fetch, decode and execute phase and watch what changes.
 
+**Use it:** https://byafnan.github.io/mailroom-machine/
+
 ![The simulator part-way through "Largest of three": SUB has just run, the counter reads 995 and the negative lamp is lit](docs/screenshot.png)
 
 It is one static page: plain HTML, CSS and JavaScript modules, with no build step and nothing loaded from other sites.
